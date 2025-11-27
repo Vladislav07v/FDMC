@@ -1,0 +1,21 @@
+﻿@using FDMC.Models
+@model Cat
+@{
+    ViewData["Title"] = "Cat Display";
+}
+
+<form asp-controller="Cat" asp-action="Index" method="post" class="text-center">
+    <h1 class="text-center">@Model.Name details:</h1>
+
+    <label class="mt-4">Name : @Model.Name</label>
+    <br />
+    <label class="mt-4">Age : @Model.Age</label>
+    <br />
+    <label class="mt-4">Breed : @Model.Breed</label>
+    <br />
+    <label class="mt-4">Image :</label>
+    <br />
+    <img src="@Model.ImageUrl" alt="Image of @Model.Name" style="max-width:300px; max-height:300px;" />
+    <br />
+    <button class="btn btn-primary mt-4" type="submit">Ok</button>
+</form>

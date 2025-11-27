@@ -1,0 +1,33 @@
+﻿@using FDMC.Models
+@model List<Cat>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>Fluffy Duffy Munchkin Cats</h1>
+
+<p>
+    <a class="btn btn-success" asp-action="CreateCat"> Add a new cat</a>
+</p>
+<table class="table">
+    <thead class="text-center">
+        <tr>
+            <th>Name</th>
+        </tr>
+</thead>
+    <tbody class="text-center">
+        @if (Model != null && Model.Count > 0)
+        {
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td><a asp-action="DisplayCat" asp-route-id="@t.Id">@t.Name</a></td>
+                    <td>
+                        <a class="btn btn-primary" asp-action="CreateCat" asp-route-id="@t.Id">Edit</a>
+                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@t.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
